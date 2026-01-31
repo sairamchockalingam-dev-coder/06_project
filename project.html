@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Functions & Trigonometry</title>
+</head>
+<body>
+
+<h1>JavaScript Functions & Trigonometry</h1>
+
+<button onclick="runCalculations()">Run Calculations</button>
+
+<p id="output"></p>
+
+<script>
+    // Function to calculate sum of arguments
+    function sum(a, b, c) {
+        return a + b + c;
+    }
+
+    // Function to convert degrees to radians
+    function toRadians(degrees) {
+        return degrees * (Math.PI / 180);
+    }
+
+    // Function to calculate trigonometric values
+    function trigValues(deg) {
+        let rad = toRadians(deg);
+        return {
+            sin: Math.sin(rad),
+            cos: Math.cos(rad),
+            tan: Math.tan(rad)
+        };
+    }
+
+    function runCalculations() {
+        let result = sum(10, 20, 30);
+
+        let angle = 30; // degrees
+        let trig = trigValues(angle);
+
+        document.getElementById("output").innerHTML =
+            "Sum of arguments (10 + 20 + 30) = " + result + "<br><br>" +
+            "Trigonometric values for " + angle + "°:<br>" +
+            "sin(" + angle + "°) = " + trig.sin.toFixed(4) + "<br>" +
+            "cos(" + angle + "°) = " + trig.cos.toFixed(4) + "<br>" +
+            "tan(" + angle + "°) = " + trig.tan.toFixed(4);
+    }
+</script>
+
+</body>
+</html>
